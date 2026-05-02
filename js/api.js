@@ -2,7 +2,7 @@
 // ALUMINIX AI — API Configuration
 // ============================================================
 
-const API_BASE = 'http://localhost:8000/api'; // Update to your backend URL
+const API_BASE = 'https://aluminix-backend.onrender.com/api'; // Updated
 
 const API = {
   base: API_BASE,

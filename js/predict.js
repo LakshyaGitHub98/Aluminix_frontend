@@ -111,6 +111,7 @@ async function predictCareer(event) {
 
     try {
       const payload = {
+        name: document.getElementById("name")?.value || "Anonymous",
         branch: branch,
         skills: skills,
         cgpa: cgpa || undefined,
