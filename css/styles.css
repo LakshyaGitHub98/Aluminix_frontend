@@ -1,0 +1,57 @@
+body {
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Center container */
+.container {
+  margin-top: 60px;
+  max-width: 500px;
+}
+
+/* Card */
+.card {
+  padding: 25px;
+  border-radius: 14px;
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 10px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  border: none;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #42e695, #3bb2b8);
+  border: none;
+}
+
+/* Inputs */
+input, select {
+  border-radius: 10px !important;
+  padding: 10px;
+}
+
+/* Result */
+#result {
+  font-size: 26px;
+  font-weight: bold;
+  color: #4a90e2;
+}
