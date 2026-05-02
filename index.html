@@ -1,17 +1,137 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>AluminiX AI</title>
-  <link rel="stylesheet" href="./css/styles.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AluminiX AI — Career Prediction System</title>
+  <meta name="description" content="AI-powered career prediction tailored for engineering students. Discover your ideal career path.">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<div class="container text-center">
-  <h1>AluminiX AI</h1>
-  <p>AI-based Career Prediction System</p>
-  <a href="login.html" class="btn btn-primary">Get Started</a>
-</div>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">⬡ AluminiX AI</a>
+      <ul class="navbar-nav">
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="signup.html" class="btn btn-primary btn-sm">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="animate-up">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          AI-Powered Career Intelligence
+        </div>
+      </div>
+
+      <h1 class="hero-title animate-up animate-up-delay-1">
+        Discover Your<br>
+        <span class="gradient-text">Ideal Career Path</span>
+      </h1>
+
+      <p class="hero-description animate-up animate-up-delay-2">
+        AluminiX uses advanced machine learning to analyze your engineering branch,
+        technical skills, and academic profile — then predicts the career tracks
+        you're most likely to excel in.
+      </p>
+
+      <div class="hero-actions animate-up animate-up-delay-3">
+        <a href="signup.html" class="btn btn-primary btn-lg">
+          Start Your Analysis
+          <span>→</span>
+        </a>
+        <a href="login.html" class="btn btn-secondary btn-lg">
+          Sign In
+        </a>
+      </div>
+
+      <div class="hero-features animate-up animate-up-delay-4">
+        <div class="hero-feature">
+          <span class="hero-feature-icon">✓</span>
+          <span>Branch-aware predictions</span>
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon">✓</span>
+          <span>Skill-based matching</span>
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon">✓</span>
+          <span>Instant results</span>
+        </div>
+        <div class="hero-feature">
+          <span class="hero-feature-icon">✓</span>
+          <span>Free to use</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section style="padding: 5rem 0; border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="animate-up">How It <span class="gradient-text">Works</span></h2>
+        <p style="max-width:500px; margin: 0.75rem auto 0; color: var(--text-secondary);" class="animate-up animate-up-delay-1">
+          Three simple steps to unlock your career intelligence report.
+        </p>
+      </div>
+
+      <div class="dashboard-grid mt-4">
+        <div class="action-card" style="pointer-events:none; cursor:default;">
+          <div class="action-card-icon">📝</div>
+          <div>
+            <div class="action-card-title">Create Your Profile</div>
+            <p class="action-card-desc">Sign up with your academic details — branch, CGPA, and the technical skills you've built.</p>
+          </div>
+        </div>
+
+        <div class="action-card" style="pointer-events:none; cursor:default;">
+          <div class="action-card-icon">🤖</div>
+          <div>
+            <div class="action-card-title">AI Analysis</div>
+            <p class="action-card-desc">Our model processes your input against industry data to find your strongest career matches.</p>
+          </div>
+        </div>
+
+        <div class="action-card" style="pointer-events:none; cursor:default;">
+          <div class="action-card-icon">🎯</div>
+          <div>
+            <div class="action-card-title">Get Your Results</div>
+            <p class="action-card-desc">Receive a ranked list of career paths with confidence scores and actionable insights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding: 5rem 0; text-align:center; border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="glass-card" style="max-width:600px; margin:0 auto; background: var(--grad-subtle);">
+        <h2 class="animate-up">Ready to find your path?</h2>
+        <p class="mt-2 mb-4" style="color: var(--text-secondary);">
+          Join students who have discovered their ideal engineering careers with AluminiX.
+        </p>
+        <a href="signup.html" class="btn btn-primary btn-lg">
+          Get Started for Free
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 2rem 0; border-top: 1px solid var(--border); text-align:center;">
+    <div class="container">
+      <p style="font-size:0.85rem; color: var(--text-muted);">
+        © 2025 AluminiX AI. Built for engineering students.
+      </p>
+    </div>
+  </footer>
 
 </body>
 </html>

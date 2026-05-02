@@ -1,41 +1,298 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Predict Career</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Prediction — AluminiX AI</title>
   <link rel="stylesheet" href="css/styles.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Extra styles specific to predict page */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .branch-option {
+      position: relative;
+    }
+
+    .branch-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .branch-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 0.5rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .branch-option input:checked + .branch-label {
+      background: rgba(99,102,241,0.15);
+      border-color: var(--border-active);
+      color: var(--indigo-400);
+    }
+
+    .branch-label:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.15);
+      color: var(--text-primary);
+    }
+
+    .popular-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .popular-skill-btn {
+      padding: 0.3rem 0.7rem;
+      background: rgba(6,182,212,0.08);
+      border: 1px solid rgba(6,182,212,0.2);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--cyan-400);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .popular-skill-btn:hover {
+      background: rgba(6,182,212,0.15);
+      border-color: rgba(6,182,212,0.4);
+    }
+
+    .form-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .cgpa-display {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--indigo-400);
+      min-width: 2.5rem;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.08);
+      outline: none;
+      margin: 0.75rem 0 0.25rem;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--indigo-500);
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.3);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--indigo-500);
+      cursor: pointer;
+      border: none;
+    }
+  </style>
 </head>
 <body>
 
-<script>
-if (!localStorage.getItem("token")) {
-  window.location.href = "login.html";
-}
-</script>
+  <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = 'login.html';
+    }
+  </script>
 
-<div class="container">
-  <div class="card">
-    <h3>Career Prediction</h3>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">⬡ AluminiX AI</a>
+      <ul class="navbar-nav">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="predict.html" class="active">Predict</a></li>
+        <li><a href="result.html">Results</a></li>
+        <li>
+          <button onclick="clearToken(); window.location.href='index.html';" class="btn btn-danger btn-sm">
+            Sign Out
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
-    <form onsubmit="predictCareer(event)">
-      <select id="branch" class="form-control mb-2">
-        <option>CSE</option>
-        <option>IT</option>
-        <option>ECE</option>
-        <option>ME</option>
-        <option>CE</option>
-      </select>
+  <div style="min-height:100vh; padding: 6rem 0 4rem;">
+    <div class="container">
+      <div style="max-width: 680px; margin: 0 auto;">
 
-      <input id="skills" class="form-control mb-2" placeholder="Skills (comma separated)">
-      
-      <button class="btn btn-primary w-100">Predict</button>
-    </form>
+        <!-- Header -->
+        <div class="text-center animate-up mb-4">
+          <div class="hero-badge" style="display:inline-flex; margin-bottom:1rem;">
+            <span class="hero-badge-dot"></span>
+            AI Career Predictor
+          </div>
+          <h1 style="font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:0.75rem;">
+            What's Your Best<br><span class="gradient-text">Career Match?</span>
+          </h1>
+          <p style="color: var(--text-secondary); max-width:440px; margin: 0 auto;">
+            Fill in your profile and let our AI find the career tracks where you'll thrive.
+          </p>
+        </div>
 
+        <!-- Alert -->
+        <div id="predict-alert"></div>
+
+        <!-- Progress bar -->
+        <div id="progress-container" class="hidden mb-3">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <span style="font-size:0.82rem; color: var(--text-secondary);">Analyzing your profile...</span>
+            <span id="progress-pct" style="font-size:0.82rem; color: var(--indigo-400);"></span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="glass-card animate-up animate-up-delay-1">
+          <form id="predict-form" onsubmit="predictCareer(event)" novalidate>
+
+            <!-- Branch Selection -->
+            <div class="form-group">
+              <label class="form-label">Engineering Branch</label>
+              <div class="branch-grid">
+                <div class="branch-option">
+                  <input type="radio" name="branch" id="b-cse" value="CSE" checked>
+                  <label class="branch-label" for="b-cse">💻 CSE</label>
+                </div>
+                <div class="branch-option">
+                  <input type="radio" name="branch" id="b-it" value="IT">
+                  <label class="branch-label" for="b-it">🌐 IT</label>
+                </div>
+                <div class="branch-option">
+                  <input type="radio" name="branch" id="b-ece" value="ECE">
+                  <label class="branch-label" for="b-ece">📡 ECE</label>
+                </div>
+                <div class="branch-option">
+                  <input type="radio" name="branch" id="b-me" value="ME">
+                  <label class="branch-label" for="b-me">⚙️ ME</label>
+                </div>
+                <div class="branch-option">
+                  <input type="radio" name="branch" id="b-ce" value="CE">
+                  <label class="branch-label" for="b-ce">🏗 CE</label>
+                </div>
+                <div class="branch-option">
+                  <input type="radio" name="branch" id="b-eee" value="EEE">
+                  <label class="branch-label" for="b-eee">⚡ EEE</label>
+                </div>
+              </div>
+              <!-- Hidden input that predict.js reads -->
+              <input type="hidden" id="branch" name="branch-value" value="CSE">
+            </div>
+
+            <!-- Skills -->
+            <div class="form-group mt-3">
+              <label class="form-label">Technical Skills</label>
+              <div class="skill-tags-container" id="skill-tags-container">
+                <input
+                  type="text"
+                  id="skill-input"
+                  class="skill-input"
+                  placeholder="Add skills (e.g. Python, React)…"
+                  autocomplete="off"
+                >
+              </div>
+              <input type="hidden" id="skills-hidden">
+              <p class="form-hint">Press Enter or comma to add. Click × to remove. Up to 12 skills.</p>
+
+              <!-- Quick-add popular skills -->
+              <div class="popular-skills">
+                <span style="font-size:0.78rem; color: var(--text-muted); align-self:center; margin-right:0.25rem;">Quick add:</span>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('Python')">Python</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('Java')">Java</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('React')">React</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('Machine Learning')">ML</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('SQL')">SQL</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('Node.js')">Node.js</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('AWS')">AWS</button>
+                <button type="button" class="popular-skill-btn" onclick="addSkill('C++')">C++</button>
+              </div>
+            </div>
+
+            <!-- CGPA Slider -->
+            <div class="form-group mt-3">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label class="form-label" for="cgpa-range">CGPA (Optional)</label>
+                <span class="cgpa-display" id="cgpa-display">—</span>
+              </div>
+              <input
+                type="range"
+                id="cgpa-range"
+                min="0" max="10" step="0.1"
+                value="7.5"
+                oninput="updateCgpaDisplay(this.value)"
+              >
+              <input type="hidden" id="cgpa" value="">
+              <p class="form-hint">Slide to set your CGPA, or leave at — to skip.</p>
+            </div>
+
+            <div style="display:flex; gap:1rem; margin-top:2rem;">
+              <a href="dashboard.html" class="btn btn-secondary" style="flex:1; text-align:center;">
+                ← Back
+              </a>
+              <button id="predict-btn" type="submit" class="btn btn-primary" style="flex:2;">
+                <span class="btn-spinner"></span>
+                <span class="btn-text">Analyze Career →</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
   </div>
-</div>
 
-<script src="js/api.js"></script>
-<script src="js/predict.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/predict.js"></script>
+  <script>
+    // Sync radio buttons to hidden #branch input
+    document.querySelectorAll('input[name="branch"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('branch').value = radio.value;
+      });
+    });
 
+    // CGPA slider
+    let cgpaEnabled = false;
+    function updateCgpaDisplay(val) {
+      cgpaEnabled = true;
+      document.getElementById('cgpa-display').textContent = parseFloat(val).toFixed(1);
+      document.getElementById('cgpa').value = parseFloat(val).toFixed(1);
+    }
+  </script>
 </body>
 </html>
